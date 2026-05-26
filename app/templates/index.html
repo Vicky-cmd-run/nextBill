@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextBill - Invoice Expense Classifier</title>
+    <meta name="description" content="AI-powered invoice expense text classification dashboard.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    
+    <header class="app-header">
+        <div class="logo">
+            <i data-lucide="brain-circuit" class="logo-icon"></i>
+            <span>Next<span>Bill</span></span>
+        </div>
+        <div class="header-badge">
+            <span class="pulse-indicator"></span>
+            <span>ML Engine Online</span>
+        </div>
+    </header>
+
+    <main class="dashboard-grid">
+        <!-- Sidebar Presets -->
+        <section class="panel glass-card card-sidebar">
+            <div class="panel-header">
+                <i data-lucide="sparkles"></i>
+                <h2>Interactive Playground</h2>
+            </div>
+            <p class="panel-desc">Click any sample invoice description below to run prediction instantly:</p>
+            <div class="presets-grid">
+                <button class="preset-btn" data-text="Weekly blue dart courier charges for delivery to Bangalore warehouse">
+                    <span class="preset-cat logistics">Logistics</span>
+                    <span class="preset-txt">Blue Dart courier charges...</span>
+                </button>
+                <button class="preset-btn" data-text="Purchase of 15 ergonomic mesh chairs and office desks for new developers">
+                    <span class="preset-cat supplies">Office Supplies</span>
+                    <span class="preset-txt">Ergonomic mesh chairs...</span>
+                </button>
+                <button class="preset-btn" data-text="AWS Monthly Cloud Hosting invoice for web server instances and RDS databases">
+                    <span class="preset-cat software">Cloud/Software</span>
+                    <span class="preset-txt">AWS cloud hosting invoice...</span>
+                </button>
+                <button class="preset-btn" data-text="Monthly electricity and power grid bill for factory floor building 3">
+                    <span class="preset-cat utilities">Utilities</span>
+                    <span class="preset-txt">Monthly electricity bill...</span>
+                </button>
+                <button class="preset-btn" data-text="Flight tickets and hotel lodging costs for sales representatives business trip to Delhi">
+                    <span class="preset-cat travel">Travel</span>
+                    <span class="preset-txt">Flight tickets and lodging...</span>
+                </button>
+                <button class="preset-btn" data-text="Bulk supply order of 500 units steel sheets and raw rubber tubes from manufacturer">
+                    <span class="preset-cat inventory">Inventory</span>
+                    <span class="preset-txt">Bulk steel sheets supply...</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Main Workspace: Single Classifier & Batch CSV -->
+        <div class="workspace-main">
+            <!-- Single Prediction Panel -->
+            <section class="panel glass-card">
+                <div class="panel-header">
+                    <i data-lucide="keyboard"></i>
+                    <h2>Classify Single Invoice</h2>
+                </div>
+                <form id="single-predict-form" class="predict-form">
+                    <div class="input-group">
+                        <label for="invoice-text">Invoice Text / Description</label>
+                        <textarea id="invoice-text" placeholder="e.g., Courier services for document shipment, Slack team monthly premium renewal, etc." required rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="btn-predict">
+                        <span class="btn-text">Classify Expense</span>
+                        <i data-lucide="arrow-right"></i>
+                        <span class="spinner hidden"></span>
+                    </button>
+                </form>
+
+                <!-- Prediction Result Display -->
+                <div id="result-display" class="result-container hidden">
+                    <div class="divider"></div>
+                    <div class="result-content">
+                        <div class="result-details">
+                            <span class="result-label">Predicted Category</span>
+                            <h3 id="result-category" class="result-value">-</h3>
+                            <div class="result-meta">
+                                <span class="badge" id="category-badge">Logistics</span>
+                            </div>
+                        </div>
+                        <div class="result-gauge">
+                            <span class="result-label">Confidence Score</span>
+                            <div class="gauge-wrapper">
+                                <svg class="progress-ring" width="120" height="120">
+                                    <circle class="progress-ring__circle-bg" stroke="rgba(255,255,255,0.06)" stroke-width="8" fill="transparent" r="50" cx="60" cy="60"/>
+                                    <circle class="progress-ring__circle" stroke="#8b5cf6" stroke-width="8" fill="transparent" r="50" cx="60" cy="60"/>
+                                </svg>
+                                <div class="gauge-percentage" id="result-confidence">0%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Batch Upload Panel -->
+            <section class="panel glass-card">
+                <div class="panel-header">
+                    <i data-lucide="file-spreadsheet"></i>
+                    <h2>Batch Process CSV File</h2>
+                </div>
+                <p class="panel-desc">Upload a CSV file containing invoice descriptions. The API will parse it, auto-detect the text column, classify each row, and return a downloadable CSV with predicted categories and confidence scores.</p>
+                
+                <div class="upload-zone" id="drop-zone">
+                    <input type="file" id="csv-file-input" accept=".csv" class="hidden-input">
+                    <div class="upload-prompt">
+                        <i data-lucide="cloud-upload" class="upload-icon"></i>
+                        <p class="upload-main-text">Drag & drop your CSV file here or <span>browse files</span></p>
+                        <p class="upload-sub-text">Supported formats: .csv (Max 10MB)</p>
+                    </div>
+                    <div class="file-info hidden" id="file-info-container">
+                        <i data-lucide="file" class="file-icon"></i>
+                        <div class="file-metadata">
+                            <span class="file-name" id="selected-file-name">filename.csv</span>
+                            <span class="file-size" id="selected-file-size">0 KB</span>
+                        </div>
+                        <button type="button" class="btn-remove-file" id="btn-clear-file">
+                            <i data-lucide="x"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="batch-actions hidden" id="batch-actions-container">
+                    <button type="button" class="btn btn-primary" id="btn-process-batch">
+                        <span class="btn-text">Process and Download CSV</span>
+                        <i data-lucide="download"></i>
+                        <span class="spinner hidden"></span>
+                    </button>
+                </div>
+
+                <!-- Batch Results Visualizer -->
+                <div class="batch-results-visualizer hidden" id="batch-chart-container">
+                    <div class="divider"></div>
+                    <h3>Batch Distribution Analytics</h3>
+                    <div class="chart-grid">
+                        <div class="chart-wrapper">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                        <div class="batch-summary-stats">
+                            <div class="stat-card">
+                                <span class="stat-label">Total Rows Classified</span>
+                                <span class="stat-val" id="stat-total-rows">0</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-label">Average Confidence</span>
+                                <span class="stat-val" id="stat-avg-confidence">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <p>&copy; 2026 NextBill Expense Intelligent Classification. Powered by FastAPI & Scikit-Learn.</p>
+    </footer>
+
+    <!-- Initialize Lucide Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+    <!-- Custom Application Javascript -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

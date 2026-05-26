@@ -1,0 +1,76 @@
+text,category
+"Blue Dart courier charges for warehouse delivery",Logistics
+"DHL express shipping cost for international client documents",Logistics
+"FedEx tracking shipment fee for office desk arrival",Logistics
+"Weekly freight charge for raw materials shipment",Logistics
+"Cargo transport services from seaport to factory",Logistics
+"Speed Post postage stamps and mailing envelope cost",Logistics
+"Delivery courier charge for client contract delivery",Logistics
+"Shipping and handling charges for hardware order",Logistics
+"Local courier service for sending project blueprints",Logistics
+"Air freight shipping charges for imported components",Logistics
+"Logistics and transportation service invoice for Q2",Logistics
+"Truck rental and fuel fee for inventory relocation",Logistics
+"Delivery service courier fees for vendor documents",Logistics
+"A4 paper reams, blue ink pens, and white board markers",Office Supplies
+"Ergonomic mesh office chair for conference room",Office Supplies
+"Replacement toner cartridge for HP LaserJet printer",Office Supplies
+"Staplers, paper clips, scissors, and sticky notes",Office Supplies
+"Executive wooden desk for director office room",Office Supplies
+"Desk organizer, desk calendar, and notebooks purchase",Office Supplies
+"Thermal paper rolls for cash registers in store",Office Supplies
+"Filing cabinets and storage boxes for archive room",Office Supplies
+"Envelopes, packaging tape, and bubble wrap supplies",Office Supplies
+"Whiteboard eraser, magnets, and presentation pointers",Office Supplies
+"Office stationery package for newly onboarded staff",Office Supplies
+"Binding machine and plastic spiral rings for reports",Office Supplies
+"AWS monthly cloud hosting bill for production server",Cloud/Software
+"Azure cloud services and storage account consumption",Cloud/Software
+"Google Cloud Platform BigQuery and compute engine usage",Cloud/Software
+"SaaS monthly subscription for Slack communication tool",Cloud/Software
+"Zoom video conferencing annual subscription license",Cloud/Software
+"GitHub Enterprise organization seat licenses renewal",Cloud/Software
+"Jira and Confluence project management tool license",Cloud/Software
+"Microsoft 365 business premium license subscription",Cloud/Software
+"Domain name registration renewal for primary website",Cloud/Software
+"Adobe Creative Cloud monthly license for design team",Cloud/Software
+"IntelliJ IDEA IDE commercial license subscription",Cloud/Software
+"DigitalOcean droplet hosting and managed database service",Cloud/Software
+"Salesforce CRM platform subscription fee for Q3",Cloud/Software
+"Sentry error monitoring tool software subscription",Cloud/Software
+"Monthly electricity bill for office headquarters",Utilities
+"Water utility usage charge for commercial building",Utilities
+"Broadband fiber internet subscription monthly charge",Utilities
+"Office building waste management and recycling collection",Utilities
+"Gas heating bill for manufacturing warehouse during winter",Utilities
+"High-speed business internet connection monthly bill",Utilities
+"Landline telephone service subscription charge",Utilities
+"HVAC maintenance and cooling system repair bill",Utilities
+"Electricity consumption charge for regional warehouse",Utilities
+"Office drinking water bottle delivery subscription",Utilities
+"Internet service provider bill for backup DSL line",Utilities
+"Public utility district sewage and water service fee",Utilities
+"Flight ticket booking from New York to San Francisco",Travel
+"Hotel accommodation for annual sales team conference",Travel
+"Uber ride fare from airport to hotel room",Travel
+"Train ticket for executive team business trip",Travel
+"Lyft taxi ride for client dinner meeting",Travel
+"Hotel room booking charges and meal room service",Travel
+"Flight booking fees for international business trip",Travel
+"Airport parking charges for corporate vehicle",Travel
+"Car rental service and toll charges for site inspection",Travel
+"Travel agency consulting and visa application fees",Travel
+"Meals and dining expenses during business conference",Travel
+"Hotel stay lodging expenses for consulting project",Travel
+"Bulk procurement of raw cotton materials for textiles",Inventory
+"Packaging boxes, cardboard boxes, and packing peanuts",Inventory
+"Wholesale purchase of electronic chips for assembly",Inventory
+"Bulk supply of glass bottles for beverage packaging",Inventory
+"Warehouse inventory replenishment of metal brackets",Inventory
+"Supplier invoice for fabric rolls and sewing threads",Inventory
+"Bulk purchase of steel sheets for factory production",Inventory
+"Plastic injection molding materials for manufacturing",Inventory
+"Wholesale inventory components for retail product line",Inventory
+"Supplier bill for chemical raw compounds shipment",Inventory
+"Purchase of spare parts for inventory resale stock",Inventory
+"Finished goods packaging materials bulk order",Inventory

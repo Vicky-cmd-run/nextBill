@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.DS_Store
+
+# Model storage
+model/*.joblib
+model/model.joblib
+
+# Virtual environment
+venv/
+.venv/
+env/
